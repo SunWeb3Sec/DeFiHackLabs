@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-921 incidents included.
+922 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
 
 [20261210 PREDICT](#20261210-predict---predict-on-bnb-chain-is-a-non-standard-erc20-whose-verified-source-imports-a-file-named-openzeppelincontracts570tokenerc20erc20sol-that-is-not-the-real-openzeppelin-erc20-its-only-change-is-the-balanceof-view-which-returns-the-real-balance-when-_balancesaccount-is-at-least-800000e18-and-returns-0-otherwise-while-transfer-and-_update-keep-real-balances-intact-uniswap-v4-settles-erc20-debts-by-difference-crediting-a-payer-balanceofpoolmanager-after-a-transfer-minus-the-value-sync-snapshotted-before-it-and-both-reads-go-through-predicts-trojaned-balanceof-at-the-attack-block-the-predictbnb-pool-currency0-native-bnb-currency1-predict-fee-75-tickspacing-1-no-hook-holds-1151981020357906994052522-predict-in-the-poolmanager-above-the-cliff-so-it-reads-truthfully-inside-one-unlock-the-attacker-sells-that-entire-predict-reserve-for-14599298967413452269-native-bnb-then-covers-the-predict-debt-with-two-syncsettle-cycles-each-borrows-predict-from-the-poolmanager-with-take-so-its-real-balance-drops-just-below-800000-and-balanceof-reads-0-snapshots-0-with-sync-returns-the-borrowed-predict-so-the-manager-is-back-above-the-cliff-and-settle-then-credits-the-managers-whole-real-balance-against-a-near-zero-net-deposit-the-two-credits-sum-to-exactly-the-swap-debt-so-the-predict-delta-closes-at-zero-while-the-managers-real-predict-balance-is-left-untouched-take-the-swap-and-settle-are-all-permissionless-inside-unlock-so-the-threshold-crossing-predict-is-a-flash-borrow-from-the-poolmanager-itself-not-a-privileged-holding-and-no-predict-is-minted-to-the-attacker-the-attacker-takes-the-14599298967413452269-bnb-and-keeps-it)
 
@@ -1939,6 +1941,18 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261215 YYDS - Spot price manipulation of a treasury-backed trading proxy
+### Lost: ~69.1K USDT (69,121.66 USDT, swapped to 161.85 BNB)
+```sh
+forge test --contracts src/test/2026-12/YYDS_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[YYDS_exp.sol](src/test/2026-12/YYDS_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2132822151648657542
+
+---
 ### 20261210 PREDICT - PREDICT on BNB Chain is a non-standard ERC20 whose verified source imports a file named @openzeppelin/contracts@5.7.0/token/ERC20/ERC20.sol that is not the real OpenZeppelin ERC20: its only change is the balanceOf view, which returns the real balance when _balances[account] is at least 800,000e18 and returns 0 otherwise, while transfer and _update keep real balances intact. Uniswap v4 settles ERC20 debts by difference, crediting a payer balanceOf(PoolManager) after a transfer minus the value sync() snapshotted before it, and both reads go through PREDICT's trojaned balanceOf. At the attack block the PREDICT/BNB pool (currency0 native BNB, currency1 PREDICT, fee 75, tickSpacing 1, no hook) holds 1,151,981.020357906994052522 PREDICT in the PoolManager, above the cliff, so it reads truthfully. Inside one unlock the attacker sells that entire PREDICT reserve for 14.599298967413452269 native BNB, then covers the PREDICT debt with two sync/settle cycles: each borrows PREDICT from the PoolManager with take() so its real balance drops just below 800,000 and balanceOf reads 0, snapshots 0 with sync(), returns the borrowed PREDICT so the manager is back above the cliff, and settle() then credits the manager's whole real balance against a near-zero net deposit; the two credits sum to exactly the swap debt, so the PREDICT delta closes at zero while the manager's real PREDICT balance is left untouched. take(), the swap and settle() are all permissionless inside unlock, so the threshold-crossing PREDICT is a flash borrow from the PoolManager itself, not a privileged holding, and no PREDICT is minted to the attacker. The attacker takes the 14.599298967413452269 BNB and keeps it
 ### Lost: 14.599298967413452269 BNB on the single constructor tx (the 1,245 later copycat swaps that drained the refilled pool are out of scope); this PoC asserts the measured on-chain figure. Forking BNB Chain one block before the exploit tx (parent of block 138432319) inherits the real pre-attack pool: 1,151,981.020357906994052522 PREDICT and the live price. A fresh contract drives the real verified PREDICT token and the real Uniswap v4 PoolManager through unlock -> swap -> take/sync/transfer/settle with typed calls, reproducing 14.599298967413452269 BNB to the wei. The 800,000-PREDICT balanceOf cliff comes entirely from PREDICT's own deployed code; there is no vm.store, no vm.mock, no vm.prank of the token or the manager, and no deal() of PREDICT. The test asserts the attacker EOA and the attack contract both start with zero PREDICT and that the manager's real PREDICT balance is unchanged at the end, isolating v4 difference settlement reading the token's threshold-gated balanceOf as the drain vector
 ```sh
