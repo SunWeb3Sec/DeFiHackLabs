@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-922 incidents included.
+923 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261215 SOLAURUM](#20261215-solaurum---token-burns-its-own-pair-reserve-after-every-sale-through-a-public-sell-helper)
 
 [20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
 
@@ -1941,6 +1943,18 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261215 SOLAURUM - Token burns its own pair reserve after every sale through a public sell helper
+### Lost: 486.88 SOL (BEP-20 SOL, the pair's whole SOL reserve; attacker kept 455.87 SOL + 47.62 USDT)
+```sh
+forge test --contracts src/test/2026-12/SOLAURUM_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SOLAURUM_exp.sol](src/test/2026-12/SOLAURUM_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2132856291983040822
+
+---
 ### 20261215 YYDS - Spot price manipulation of a treasury-backed trading proxy
 ### Lost: ~69.1K USDT (69,121.66 USDT, swapped to 161.85 BNB)
 ```sh
