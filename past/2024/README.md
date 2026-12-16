@@ -3364,6 +3364,23 @@ https://twitter.com/BeosinAlert/status/1742389285926678784
 
 ---
 
+### 20240102 ChannelsFinance02 - Zero-cToken mints inflate the exchange rate of an LP collateral market
+
+### Lost: ~250K USD (BUSD 167,200, ETH 6.25, BTCB 0.78, BNB 92.18 and seven other tokens)
+
+```sh
+forge test --contracts ./src/test/2024-01/ChannelsFinance02_exp.sol -vvv
+```
+
+#### Contract
+[ChannelsFinance02_exp.sol](../../src/test/2024-01/ChannelsFinance02_exp.sol)
+
+### Link reference
+
+TODO: post URL
+
+---
+
 ### 20240101 OrbitChain - Incorrect input validation
 
 ### Lost: ~81M

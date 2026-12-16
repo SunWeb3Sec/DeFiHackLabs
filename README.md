@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-923 incidents included.
+924 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -1116,6 +1116,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240102 MIC](past/2024/README.md#20240102-mic---business-logic-flaw)
 
 [20240102 RadiantCapital](past/2024/README.md#20240102-radiantcapital---loss-of-precision)
+
+[20240102 ChannelsFinance02](past/2024/README.md#20240102-channelsfinance02---zero-ctoken-mints-inflate-the-exchange-rate-of-an-lp-collateral-market)
 
 [20240101 OrbitChain](past/2024/README.md#20240101-orbitchain---incorrect-input-validation)
 
