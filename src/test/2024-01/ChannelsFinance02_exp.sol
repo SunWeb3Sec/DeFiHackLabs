@@ -17,7 +17,7 @@ import "../basetest.sol";
 // Alert (no cause given) : https://x.com/CyversAlerts/status/1742501387240387005
 
 // @Analysis
-// Twitter Guy : TODO: post URL
+// Twitter Guy : https://x.com/_sikk718/status/2133111571195019312
 //
 // The cbCLP market had 2 cTokens, both held by the attack contract from a transaction 57 seconds earlier. The market's
 // exchange rate is (cash + borrows - reserves) / supply and mint() credits cTokens rounded down, so a deposit smaller

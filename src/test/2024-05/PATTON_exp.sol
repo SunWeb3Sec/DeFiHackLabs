@@ -17,7 +17,7 @@ import "../basetest.sol";
 // selling 1.2382e14 PATTON): that is a different contract with the same name, since this token's whole supply is 4.2069e11.
 
 // @Analysis
-// Twitter Guy : TODO: post URL
+// Twitter Guy : https://x.com/_sikk718/status/2133111660093304855
 //
 // The token keeps its sell tax in its own balance and sells it for ETH from inside _transfer (swapTokensForEth, line 257
 // of the verified source, minimum out 0 at line 288) when a transfer into the pair arrives while the balance is above

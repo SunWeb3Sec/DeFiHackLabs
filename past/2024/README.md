@@ -1828,7 +1828,7 @@ forge test --contracts ./src/test/2024-05/PATTON_exp.sol -vvv
 
 ### Link reference
 
-TODO: post URL
+https://x.com/_sikk718/status/2133111660093304855
 
 ---
 
@@ -3394,7 +3394,7 @@ forge test --contracts ./src/test/2024-01/ChannelsFinance02_exp.sol -vvv
 
 ### Link reference
 
-TODO: post URL
+https://x.com/_sikk718/status/2133111571195019312
 
 ---
 

@@ -17,7 +17,7 @@ import "../basetest.sol";
 // SPCXB token : https://bscscan.com/address/0xbe9d156892e55e7154bcd3cb0fea677f9d3103e1
 
 // @Analysis
-// Twitter Guy : TODO: post URL
+// Twitter Guy : https://x.com/_sikk718/status/2133111441993679289
 //
 // The vault holds the SPCXB of the SpaceDog meme token (on Flap) and has a pending order for one SPCXB (minimum out
 // 2 wei, request id 5127635 in the order store). Calling the vault with empty calldata, which anyone can do, makes it

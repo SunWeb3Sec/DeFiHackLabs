@@ -88,7 +88,7 @@ forge test --contracts ./src/test/2025-11/BTS_exp.sol -vvv
 
 ### Link reference
 
-TODO: post URL
+https://x.com/_sikk718/status/2133111734470922582
 
 ---
 

@@ -16,7 +16,7 @@ import "../basetest.sol";
 // Alert (no cause given) : https://x.com/DefimonAlerts/status/1984805148892545091
 
 // @Analysis
-// Twitter Guy : TODO: post URL
+// Twitter Guy : https://x.com/_sikk718/status/2133111734470922582
 //
 // BTS is a referral and dividend contract that pays dividends in BTCB. To pay them it swaps its USDT for BTCB with
 // swapTokensForUSDT(uint256) (line 2013 of the verified original implementation), which is public with no access check,
