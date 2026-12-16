@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-937 incidents included.
+939 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -73,9 +73,13 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20261207 Xave](#20261207-xave---xave-finances-fxpool-on-polygon-prices-each-swap-leg-from-the-pools-instant-token-balances-plus-a-chainlink-parity-reference-and-exposes-originswap-exact-in-and-targetswap-exact-out-with-no-bidask-consistency-or-deviationtwap-guard-tying-the-two-directions-together-so-on-the-live-pool-state-the-two-prices-disagree-a-targetswap-that-buys-the-non-usdc-token-costs-about-929-of-what-an-originswap-selling-the-same-amount-back-pays-out-and-a-buy-then-sell-round-trip-on-one-pool-nets-a-positive-usdc-spread-targetswap-originswap-and-the-balancer-v2-flash-loan-are-all-permissionless-so-the-attacker-flash-borrows-usdc-from-the-balancer-vault-and-loops-the-round-trip-to-skim-the-spread-each-pass-before-repaying-the-loan-across-two-pools-in-two-separate-incidents-the-hlptagphp-usdc-pool-for-about-16978-usdc-and-the-xsgdusdc-pool-for-about-32476-usdc)
 
+[20261207 BAKStaking](#20261207-bakstaking---inviter-reward-counts-a-flash-loaned-invitee-stake-for-the-whole-time-since-the-last-claim)
+
 [20261204 MaverickBinPool02](#20261204-maverickbinpool02---same-bin-accounting-flaw-on-two-more-pools)
 
 [20261204 MaverickBinPool](#20261204-maverickbinpool---swap-pays-out-of-several-bins-but-debits-only-one)
+
+[20261203 BitCat](#20261203-bitcat---reward-lp-paid-by-lp-balance-at-payout-time-through-zero-amount-transfers)
 
 [20261203 ORAC](#20261203-orac---public-recyclepair-burns-the-pair-reserve-once-per-missed-day-in-one-transaction)
 
@@ -2097,6 +2101,23 @@ forge test --contracts src/test/2026-12/XaveFinanceFXPool_exp.sol -vvv
 [XaveFinanceFXPool_exp.sol](src/test/2026-12/XaveFinanceFXPool_exp.sol)
 
 ---
+### 20261207 BAKStaking - Inviter reward counts a flash-loaned invitee stake for the whole time since the last claim
+
+### Lost: 3,583.69 DOT (~1.8K USD, the staking contract held 3,583.99 DOT)
+
+```sh
+forge test --contracts ./src/test/2026-12/BAKStaking_exp.sol -vvv
+```
+
+#### Contract
+[BAKStaking_exp.sol](src/test/2026-12/BAKStaking_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222450565615935
+
+---
+
 ### 20261204 MaverickBinPool02 - Same bin accounting flaw on two more pools
 
 ### Lost: 267.63 USDT and 0.1467 ETH
@@ -2128,6 +2149,23 @@ forge test --contracts ./src/test/2026-12/MaverickBinPool_exp.sol -vvv
 ### Link reference
 
 https://x.com/_sikk718/status/2133222772788838461
+
+---
+
+### 20261203 BitCat - Reward LP paid by LP balance at payout time through zero-amount transfers
+
+### Lost: ~4.3K USD to the attacker (2,600.80 USDT in, 6,942.42 USDT out over 107 transactions); 854.76M of the 925.34M reward LP taken
+
+```sh
+forge test --contracts ./src/test/2026-12/BitCat_exp.sol -vvv
+```
+
+#### Contract
+[BitCat_exp.sol](src/test/2026-12/BitCat_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222103772229809
 
 ---
 
