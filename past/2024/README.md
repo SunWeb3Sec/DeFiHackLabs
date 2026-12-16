@@ -1815,6 +1815,23 @@ https://x.com/ChainAegis/status/1789490986588205529
 
 ---
 
+### 20240512 PATTON - Token sells its own tax balance inside a transfer with minimum out 0
+
+### Lost: ~0.94 ETH
+
+```sh
+forge test --contracts ./src/test/2024-05/PATTON_exp.sol -vvv
+```
+
+#### Contract
+[PATTON_exp.sol](../../src/test/2024-05/PATTON_exp.sol)
+
+### Link reference
+
+TODO: post URL
+
+---
+
 ### 20240510 GFOX - lack of access control
 
 ### Lost: 330K USD

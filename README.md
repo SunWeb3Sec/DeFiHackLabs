@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-924 incidents included.
+925 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -946,6 +946,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240514 PredyFinance](past/2024/README.md#20240514-predyfinance---reentrancy)
 
 [20240512 TGC](past/2024/README.md#20240512-tgc---business-logic-flaw)
+
+[20240512 PATTON](past/2024/README.md#20240512-patton---token-sells-its-own-tax-balance-inside-a-transfer-with-minimum-out-0)
 
 [20240510 GFOX](past/2024/README.md#20240510-gfox---lack-of-access-control)
 
