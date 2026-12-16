@@ -2184,6 +2184,23 @@ https://x.com/EXVULSEC/status/1779519508375613827
 
 ---
 
+### 20240413 YZZ - Dividend share set from the current balance with no holding time
+
+### Lost: ~0.73 WBNB
+
+```sh
+forge test --contracts ./src/test/2024-04/YZZ_exp.sol -vvv
+```
+
+#### Contract
+[YZZ_exp.sol](../../src/test/2024-04/YZZ_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133171254706515971
+
+---
+
 ### 20240412 FIL314 - Insufficient Validation And Price Manipulation
 
 ### Lost: ~14 BNB
@@ -2417,6 +2434,23 @@ forge test --match-contract LavaLending_exp -vvv
 https://twitter.com/Phalcon_xyz/status/1773546399713345965
 
 https://hackmd.io/@LavaSecurity/03282024
+
+---
+
+### 20240327 MOON - burnToHolder pays BNB at the pair's spot quote
+
+### Lost: ~24.2 BNB moved out of the MOON token (~0.69 WBNB to the attacker)
+
+```sh
+forge test --contracts ./src/test/2024-03/MOON_exp.sol -vvv
+```
+
+#### Contract
+[MOON_exp.sol](../../src/test/2024-03/MOON_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222919174316187
 
 ---
 

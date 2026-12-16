@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-927 incidents included.
+934 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -55,15 +55,23 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ## List of Past DeFi Incidents
 
+[20261216 Meshswap](#20261216-meshswap---stale-lending-oracle-overvalues-leveraged-lp-collateral)
+
 [20261215 SOLAURUM](#20261215-solaurum---token-burns-its-own-pair-reserve-after-every-sale-through-a-public-sell-helper)
 
 [20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
+
+[20261214 Jarvis](#20261214-jarvis---lending-module-books-collateral-from-maxwithdraw-while-the-vault-is-drained)
 
 [20261210 PREDICT](#20261210-predict---predict-on-bnb-chain-is-a-non-standard-erc20-whose-verified-source-imports-a-file-named-openzeppelincontracts570tokenerc20erc20sol-that-is-not-the-real-openzeppelin-erc20-its-only-change-is-the-balanceof-view-which-returns-the-real-balance-when-_balancesaccount-is-at-least-800000e18-and-returns-0-otherwise-while-transfer-and-_update-keep-real-balances-intact-uniswap-v4-settles-erc20-debts-by-difference-crediting-a-payer-balanceofpoolmanager-after-a-transfer-minus-the-value-sync-snapshotted-before-it-and-both-reads-go-through-predicts-trojaned-balanceof-at-the-attack-block-the-predictbnb-pool-currency0-native-bnb-currency1-predict-fee-75-tickspacing-1-no-hook-holds-1151981020357906994052522-predict-in-the-poolmanager-above-the-cliff-so-it-reads-truthfully-inside-one-unlock-the-attacker-sells-that-entire-predict-reserve-for-14599298967413452269-native-bnb-then-covers-the-predict-debt-with-two-syncsettle-cycles-each-borrows-predict-from-the-poolmanager-with-take-so-its-real-balance-drops-just-below-800000-and-balanceof-reads-0-snapshots-0-with-sync-returns-the-borrowed-predict-so-the-manager-is-back-above-the-cliff-and-settle-then-credits-the-managers-whole-real-balance-against-a-near-zero-net-deposit-the-two-credits-sum-to-exactly-the-swap-debt-so-the-predict-delta-closes-at-zero-while-the-managers-real-predict-balance-is-left-untouched-take-the-swap-and-settle-are-all-permissionless-inside-unlock-so-the-threshold-crossing-predict-is-a-flash-borrow-from-the-poolmanager-itself-not-a-privileged-holding-and-no-predict-is-minted-to-the-attacker-the-attacker-takes-the-14599298967413452269-bnb-and-keeps-it)
 
 [20261210 SpaceDog](#20261210-spacedog---vault-re-executes-the-same-pending-order-on-every-empty-call)
 
 [20261207 Xave](#20261207-xave---xave-finances-fxpool-on-polygon-prices-each-swap-leg-from-the-pools-instant-token-balances-plus-a-chainlink-parity-reference-and-exposes-originswap-exact-in-and-targetswap-exact-out-with-no-bidask-consistency-or-deviationtwap-guard-tying-the-two-directions-together-so-on-the-live-pool-state-the-two-prices-disagree-a-targetswap-that-buys-the-non-usdc-token-costs-about-929-of-what-an-originswap-selling-the-same-amount-back-pays-out-and-a-buy-then-sell-round-trip-on-one-pool-nets-a-positive-usdc-spread-targetswap-originswap-and-the-balancer-v2-flash-loan-are-all-permissionless-so-the-attacker-flash-borrows-usdc-from-the-balancer-vault-and-loops-the-round-trip-to-skim-the-spread-each-pass-before-repaying-the-loan-across-two-pools-in-two-separate-incidents-the-hlptagphp-usdc-pool-for-about-16978-usdc-and-the-xsgdusdc-pool-for-about-32476-usdc)
+
+[20261204 MaverickBinPool02](#20261204-maverickbinpool02---same-bin-accounting-flaw-on-two-more-pools)
+
+[20261204 MaverickBinPool](#20261204-maverickbinpool---swap-pays-out-of-several-bins-but-debits-only-one)
 
 [20261202 PeakDeFi](#20261202-peakdefi---peakdefis-peakdefifund-on-ethereum-pays-a-cycles-referral-commission-as-totalcommissionofcyclec-times-the-referrers-peakreferraltoken-balanceofatmanagephaseendblockc-over-totalsupplyatmanagephaseendblockc-and-managephaseendblockc-is-set-to-blocknumber-when-nextphase-closes-cycle-c-so-the-referral-weight-snapshot-for-the-just-closed-cycle-is-the-current-block-depositusdcamount-referrer-mints-the-referrer-peakreferraltoken-in-proportion-to-the-deposit-and-because-the-minime-snapshot-is-read-at-the-current-block-it-counts-a-deposit-made-in-the-same-block-toward-the-already-closed-cycles-weight-nextphase-morphos-flash-loan-depositusdc-with-a-caller-chosen-referrer-peakreferralredeemcommissionforcycle-and-withdrawusdc-are-all-permissionless-the-referrer-auto-registers-and-needs-no-peak-stake-so-the-attacker-closes-cycle-19-flash-borrows-50m-usdc-from-morpho-deposits-it-to-mint-its-referrer-about-999995-of-the-referral-supply-redeems-cycle-19-for-essentially-the-whole-338k-usdc-commission-pool-withdraws-the-50m-principal-to-burn-the-referral-weight-and-repays-the-loan-keeping-152k-usdc-and-107-eth-while-the-commission-leftover-is-paid-to-the-protocols-own-market-wallet)
 
@@ -993,6 +1001,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20240414 Hackathon](past/2024/README.md#20240414-hackathon---business-logic-flaw)
 
+[20240413 YZZ](past/2024/README.md#20240413-yzz---dividend-share-set-from-the-current-balance-with-no-holding-time)
+
 [20240412 FIL314](past/2024/README.md#20240412-fil314---insufficient-validation-and-price-manipulation)
 
 [20240412 SumerMoney](past/2024/README.md#20240412-sumermoney---reentrancy)
@@ -1018,6 +1028,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240329 PrismaFi](past/2024/README.md#20240329-prismafi---insufficient-validation)
 
 [20240328 LavaLending](past/2024/README.md#20240328-lavalending---business-logic-flaw)
+
+[20240327 MOON](past/2024/README.md#20240327-moon---burntoholder-pays-bnb-at-the-pairs-spot-quote)
 
 [20240325 ZongZi](past/2024/README.md#20240325-zongzi---price-manipulation)
 
@@ -1244,6 +1256,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20231024 MaestroRouter2](past/2023/README.md#20231024-maestrorouter2---arbitrary-external-call)
 
 [20231022 OpenLeverage](past/2023/README.md#20231022-openleverage---business-logic-flaw)
+
+[20231019 ETF](past/2023/README.md#20231019-etf---unprotected-manualdeposit-credits-rewards-that-were-never-deposited)
 
 [20231019 kTAF](past/2023/README.md#20231019-ktaf---compoundv2-inflation-attack)
 
@@ -1951,6 +1965,22 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261216 Meshswap - Stale lending oracle overvalues leveraged LP collateral
+
+### Lost: 13.03 WETH lent against ~11.3 WETH of LP (1.43 WETH to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/Meshswap_exp.sol -vvv
+```
+
+#### Contract
+[Meshswap_exp.sol](src/test/2026-12/Meshswap_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222602755957032
+
+---
 ### 20261215 SOLAURUM - Token burns its own pair reserve after every sale through a public sell helper
 ### Lost: 486.88 SOL (BEP-20 SOL, the pair's whole SOL reserve; attacker kept 455.87 SOL + 47.62 USDT)
 ```sh
@@ -1975,6 +2005,23 @@ forge test --contracts src/test/2026-12/YYDS_exp.sol -vvv --evm-version cancun
 https://x.com/_sikk718/status/2132822151648657542
 
 ---
+### 20261214 Jarvis - Lending module books collateral from maxWithdraw while the vault is drained
+
+### Lost: ~8.3K USDC of LP collateral (1,000.88 USDC to the attacker)
+
+```sh
+forge test --contracts ./src/test/2026-12/Jarvis_exp.sol -vvv
+```
+
+#### Contract
+[Jarvis_exp.sol](src/test/2026-12/Jarvis_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133170384258371996
+
+---
+
 ### 20261210 PREDICT - PREDICT on BNB Chain is a non-standard ERC20 whose verified source imports a file named @openzeppelin/contracts@5.7.0/token/ERC20/ERC20.sol that is not the real OpenZeppelin ERC20: its only change is the balanceOf view, which returns the real balance when _balances[account] is at least 800,000e18 and returns 0 otherwise, while transfer and _update keep real balances intact. Uniswap v4 settles ERC20 debts by difference, crediting a payer balanceOf(PoolManager) after a transfer minus the value sync() snapshotted before it, and both reads go through PREDICT's trojaned balanceOf. At the attack block the PREDICT/BNB pool (currency0 native BNB, currency1 PREDICT, fee 75, tickSpacing 1, no hook) holds 1,151,981.020357906994052522 PREDICT in the PoolManager, above the cliff, so it reads truthfully. Inside one unlock the attacker sells that entire PREDICT reserve for 14.599298967413452269 native BNB, then covers the PREDICT debt with two sync/settle cycles: each borrows PREDICT from the PoolManager with take() so its real balance drops just below 800,000 and balanceOf reads 0, snapshots 0 with sync(), returns the borrowed PREDICT so the manager is back above the cliff, and settle() then credits the manager's whole real balance against a near-zero net deposit; the two credits sum to exactly the swap debt, so the PREDICT delta closes at zero while the manager's real PREDICT balance is left untouched. take(), the swap and settle() are all permissionless inside unlock, so the threshold-crossing PREDICT is a flash borrow from the PoolManager itself, not a privileged holding, and no PREDICT is minted to the attacker. The attacker takes the 14.599298967413452269 BNB and keeps it
 ### Lost: 14.599298967413452269 BNB on the single constructor tx (the 1,245 later copycat swaps that drained the refilled pool are out of scope); this PoC asserts the measured on-chain figure. Forking BNB Chain one block before the exploit tx (parent of block 138432319) inherits the real pre-attack pool: 1,151,981.020357906994052522 PREDICT and the live price. A fresh contract drives the real verified PREDICT token and the real Uniswap v4 PoolManager through unlock -> swap -> take/sync/transfer/settle with typed calls, reproducing 14.599298967413452269 BNB to the wei. The 800,000-PREDICT balanceOf cliff comes entirely from PREDICT's own deployed code; there is no vm.store, no vm.mock, no vm.prank of the token or the manager, and no deal() of PREDICT. The test asserts the attacker EOA and the attack contract both start with zero PREDICT and that the manager's real PREDICT balance is unchanged at the end, isolating v4 difference settlement reading the token's threshold-gated balanceOf as the drain vector
 ```sh
@@ -2010,6 +2057,40 @@ forge test --contracts src/test/2026-12/XaveFinanceFXPool_exp.sol -vvv
 [XaveFinanceFXPool_exp.sol](src/test/2026-12/XaveFinanceFXPool_exp.sol)
 
 ---
+### 20261204 MaverickBinPool02 - Same bin accounting flaw on two more pools
+
+### Lost: 267.63 USDT and 0.1467 ETH
+
+```sh
+forge test --contracts ./src/test/2026-12/MaverickBinPool02_exp.sol -vvv
+```
+
+#### Contract
+[MaverickBinPool02_exp.sol](src/test/2026-12/MaverickBinPool02_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222772788838461
+
+---
+
+### 20261204 MaverickBinPool - Swap pays out of several bins but debits only one
+
+### Lost: ~552 USDT
+
+```sh
+forge test --contracts ./src/test/2026-12/MaverickBinPool_exp.sol -vvv
+```
+
+#### Contract
+[MaverickBinPool_exp.sol](src/test/2026-12/MaverickBinPool_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222772788838461
+
+---
+
 ### 20261202 PeakDeFi - PeakDeFi's PeakDeFiFund on Ethereum pays a cycle's referral commission as totalCommissionOfCycle(c) times the referrer's peakReferralToken balanceOfAt(managePhaseEndBlock(c)) over totalSupplyAt(managePhaseEndBlock(c)), and managePhaseEndBlock(c) is set to block.number when nextPhase() closes cycle c, so the referral-weight snapshot for the just-closed cycle is the current block; depositUSDC(amount, referrer) mints the referrer peakReferralToken in proportion to the deposit, and because the MiniMe snapshot is read at the current block it counts a deposit made in the same block toward the already-closed cycle's weight; nextPhase, Morpho's flash loan, depositUSDC with a caller-chosen referrer, peakReferralRedeemCommissionForCycle and withdrawUSDC are all permissionless, the referrer auto-registers and needs no PEAK stake, so the attacker closes cycle 19, flash-borrows 50M USDC from Morpho, deposits it to mint its referrer about 99.9995% of the referral supply, redeems cycle 19 for essentially the whole ~33.8K USDC commission pool, withdraws the 50M principal to burn the referral weight and repays the loan, keeping ~15.2K USDC and ~1.07 ETH while the commission leftover is paid to the protocol's own market wallet
 ### Lost: ~$33.8K USD referral pool drained, of which the attacker kept ~$15.2K USDC + ~1.07 ETH (the ~$16.9K remainder was paid to the protocol's own market wallet as commission leftover, not attacker profit). This PoC asserts the measured on-chain figures. Forking the mainnet alias one block before the exploit tx (block 26556846) and inheriting the settled victim state, one fresh contract calls nextPhase() to close cycle 19, takes a real 50M USDC Morpho Blue flash loan, depositUSDC(50M, referrer) in that same block to mint its caller-chosen referrer about 99.9995% of the peakReferralToken supply, redeems cycle 19 through peakReferralRedeemCommissionForCycle for essentially the whole ~33.8K USDC commission pool, then withdrawUSDC burns the referral weight and returns the principal to repay the loan. Measured profit 15,218.95 USDC + 1.068324894159664321 ETH, matching the on-chain 15,218.44 USDC + 1.0677 WETH; the referrer auto-registers via the regUser modifier with no PEAK stake, and nextPhase, the flash loan, depositUSDC, the redeem and withdrawUSDC are all permissionless. Typed interface calls on the real verified PeakDeFi contracts, a real Morpho flash loan, no vm.mock, no vm.store, no vm.prank of a protocol identity and no load-bearing deal(). A negative control runs a fresh referrer that never made the deposit and its cycle-19 redeem pays 0, isolating the same-block deposit against the current-block MiniMe snapshot as the drain vector
 ```sh

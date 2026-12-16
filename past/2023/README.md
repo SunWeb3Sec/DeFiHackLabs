@@ -1548,6 +1548,23 @@ https://defimon.xyz/exploit/bsc/0x5366c6ba729d9cf8d472500afc1a2976ac2fe9ff
 
 ---
 
+### 20231019 ETF - Unprotected manualDeposit credits rewards that were never deposited
+
+### Lost: ~0.76 WETH
+
+```sh
+forge test --contracts ./src/test/2023-10/ETF_exp.sol -vvv
+```
+
+#### Contract
+[ETF_exp.sol](../../src/test/2023-10/ETF_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133171189518680168
+
+---
+
 ### 20231019 kTAF - CompoundV2 Inflation Attack
 
 ### Lost: ~$8K
