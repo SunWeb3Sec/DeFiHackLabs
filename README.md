@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-925 incidents included.
+926 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -424,6 +424,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20251104 Moonwell](past/2025/README.md#20251104-moonwell---faulty-oracle)
 
 [20251103 BalancerV2](past/2025/README.md#20251103-balancerv2---precision-loss)
+
+[20251102 BTS](past/2025/README.md#20251102-bts---public-swaptokensforusdt-with-minimum-out-0-on-a-dividend-contract)
 
 [20251020 SharwaFinance](past/2025/README.md#20251020-sharwafinance---post-insolvency-check)
 
