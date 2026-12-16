@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-923 incidents included.
+924 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,7 +54,7 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
-
+[20261216 FCNY](#20261216-fcny---fcny-collateral-oracle-manipulation-the-vault-prices-deposited-fair-collateral-from-the-pancakeswap-v3-cakefair-pool-instant-slot0-spot-no-twap-no-deviation-guard-while-fcny-itself-is-priced-on-a-30-minute-twap-a-cake-funded-swap-pumps-the-pool-spot-so-a-dust-fair-deposit-00000881-fair-maxmintable-about-00000588-fcny-at-the-honest-spot-reports-maxmintable-of-about-316-trillion-fcny-the-attacker-flash-borrows-2000-cake-from-the-cakewbnb-v3-pool-pumps-the-spot-down-to-sqrtpricex96-8e19-mints-628740-fcny-through-the-public-mintfcny-path-against-the-inflated-valuation-sells-the-fair-back-so-the-price-reverts-repays-the-flash-loan-then-dumps-the-fcny-across-about-8-dex-pools-into-usdt-no-privileged-role-is-used)
 [20261215 SOLAURUM](#20261215-solaurum---token-burns-its-own-pair-reserve-after-every-sale-through-a-public-sell-helper)
 
 [20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
@@ -1943,6 +1943,23 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+
+### 20261216 FCNY - FCNY collateral oracle manipulation: the vault prices deposited FAIR collateral from the PancakeSwap V3 CAKE/FAIR pool instant slot0 spot (no TWAP, no deviation guard), while FCNY itself is priced on a 30-minute TWAP. A CAKE-funded swap pumps the pool spot so a dust FAIR deposit (0.0000881 FAIR, maxMintable about 0.0000588 FCNY at the honest spot) reports maxMintable of about 316 trillion FCNY. The attacker flash-borrows 2000 CAKE from the CAKE/WBNB V3 pool, pumps the spot down to sqrtPriceX96 8e19, mints 628,740 FCNY through the public mintFCNY path against the inflated valuation, sells the FAIR back so the price reverts, repays the flash loan, then dumps the FCNY across about 8 DEX pools into USDT. No privileged role is used
+
+### Lost: 16,225.956638 USDT realized in the first tx (628,740 FCNY minted against ~0.0000881 FAIR of collateral)
+
+
+```sh
+forge test --contracts ./src/test/2026-12/FCNY_exp.sol -vvv --evm-version shanghai
+```
+#### Contract
+[FCNY_exp.sol](src/test/2026-12/FCNY_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0xb9c35d1edd15e8ace0b4484a849bbd2af52e29e477ac458e1692137a245119e7
+
+---
+
 ### 20261215 SOLAURUM - Token burns its own pair reserve after every sale through a public sell helper
 ### Lost: 486.88 SOL (BEP-20 SOL, the pair's whole SOL reserve; attacker kept 455.87 SOL + 47.62 USDT)
 ```sh
