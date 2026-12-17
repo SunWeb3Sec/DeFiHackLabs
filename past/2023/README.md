@@ -118,6 +118,8 @@
 
 [20231022 OpenLeverage](#20231022-openleverage---business-logic-flaw)
 
+[20231019 ETF](#20231019-etf---unprotected-manualdeposit-credits-rewards-that-were-never-deposited)
+
 [20231019 kTAF](#20231019-ktaf---compoundv2-inflation-attack)
 
 [20231018 HopeLend](#20231018-hopelend---div-precision-loss)
