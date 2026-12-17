@@ -54,7 +54,9 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
 [20261215 Lo0p](#20261215-lo0p---lo0p-is-a-lending-amm-built-as-a-uniswap-v4-hook-lendinghookv2-that-lends-eth-out-of-its-own-loopeth-pool-borrow-values-loop-collateral-at-the-pool-instant-getslot0-spot-price-and-lends-40-of-that-value-guarded-only-by-a-same-block-lockout-lastswapblock-so-waiting-one-block-after-moving-the-price-defeats-it-two-more-defects-compound-it-an-exact-output-sell-skips-the-1-afterswap-fee-because-afterswap-returns-early-on-amountspecified--0-and-liquidate-only-rate-limits-against-lastliquidationblock-not-swaps-earlier-in-the-same-block-which-enables-same-tx-self-liquidation-the-attacker-funds-about-73-eth-through-an-aave-v3-credit-delegation-borrow-held-across-blocks-not-a-flash-loan-buys-672000-loop-about-67-of-supply-with-roughly-721-eth-via-an-exact-output-swap-to-pump-the-spot-waits-three-blocks-to-clear-the-lockout-posts-485000-loop-as-collateral-that-the-inflated-spot-values-at-about-151-eth-so-the-hook-lends-about-605-eth-exact-output-sells-33-eth-out-of-the-pool-fee-free-to-crash-the-price-then-self-liquidates-the-now-underwater-position-in-the-same-tx-so-the-hook-dumps-the-485000-loop-collateral-into-the-drained-pool-and-recovers-only-about-235-eth-against-the-roughly-605-eth-debt-and-finally-repays-the-aave-loan-netting-about-192-eth-ownership-is-renounced-and-every-entrypoint-used-is-public-and-permissionless)
+
 [20261215 SOLAURUM](#20261215-solaurum---token-burns-its-own-pair-reserve-after-every-sale-through-a-public-sell-helper)
 
 [20261215 YYDS](#20261215-yyds---spot-price-manipulation-of-a-treasury-backed-trading-proxy)
