@@ -148,6 +148,8 @@
 
 [20230926 XSDWETHpool](#20230926-XSDWETHpool---reentrancy)
 
+[20230925 WAX](#20230925-wax---burnforeth-pays-eth-at-the-pairs-spot-price)
+
 [20230924 KubSplit](#20230924-kubsplit---pool-manipulation)
 
 [20230921 CEXISWAP](#20230921-cexiswap---incorrect-access-control)
@@ -1860,6 +1862,23 @@ forge test --contracts ./src/test/2023-09/XSDWETHpool_exp.sol -vvv
 #### Link Reference
 
 https://twitter.com/CertiKAlert/status/1706765042916450781
+
+---
+
+### 20230925 WAX - burnForEth pays ETH at the pair's spot price
+
+### Lost: ~4.6 ETH paid out of the WAX contract for burns (~4.04 WETH to the attacker)
+
+```sh
+forge test --contracts ./src/test/2023-09/WAX_exp.sol -vvv
+```
+
+#### Contract
+[WAX_exp.sol](../../src/test/2023-09/WAX_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133837664722018704
 
 ---
 
