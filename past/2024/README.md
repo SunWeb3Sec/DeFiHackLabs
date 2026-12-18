@@ -1815,6 +1815,23 @@ https://x.com/ChainAegis/status/1789490986588205529
 
 ---
 
+### 20240512 PATTON - Token sells its own tax balance inside a transfer with minimum out 0
+
+### Lost: ~0.94 ETH
+
+```sh
+forge test --contracts ./src/test/2024-05/PATTON_exp.sol -vvv
+```
+
+#### Contract
+[PATTON_exp.sol](../../src/test/2024-05/PATTON_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133111660093304855
+
+---
+
 ### 20240510 GFOX - lack of access control
 
 ### Lost: 330K USD
@@ -2167,6 +2184,23 @@ https://x.com/EXVULSEC/status/1779519508375613827
 
 ---
 
+### 20240413 YZZ - Dividend share set from the current balance with no holding time
+
+### Lost: ~0.73 WBNB
+
+```sh
+forge test --contracts ./src/test/2024-04/YZZ_exp.sol -vvv
+```
+
+#### Contract
+[YZZ_exp.sol](../../src/test/2024-04/YZZ_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133171254706515971
+
+---
+
 ### 20240412 FIL314 - Insufficient Validation And Price Manipulation
 
 ### Lost: ~14 BNB
@@ -2400,6 +2434,23 @@ forge test --match-contract LavaLending_exp -vvv
 https://twitter.com/Phalcon_xyz/status/1773546399713345965
 
 https://hackmd.io/@LavaSecurity/03282024
+
+---
+
+### 20240327 MOON - burnToHolder pays BNB at the pair's spot quote
+
+### Lost: ~24.2 BNB moved out of the MOON token (~0.69 WBNB to the attacker)
+
+```sh
+forge test --contracts ./src/test/2024-03/MOON_exp.sol -vvv
+```
+
+#### Contract
+[MOON_exp.sol](../../src/test/2024-03/MOON_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133222919174316187
 
 ---
 
@@ -3361,6 +3412,23 @@ forge test --match-contract RadiantCapital_exp -vvv
 https://neptunemutual.com/blog/how-was-radiant-capital-exploited/
 
 https://twitter.com/BeosinAlert/status/1742389285926678784
+
+---
+
+### 20240102 ChannelsFinance02 - Zero-cToken mints inflate the exchange rate of an LP collateral market
+
+### Lost: ~250K USD (BUSD 167,200, ETH 6.25, BTCB 0.78, BNB 92.18 and seven other tokens)
+
+```sh
+forge test --contracts ./src/test/2024-01/ChannelsFinance02_exp.sol -vvv
+```
+
+#### Contract
+[ChannelsFinance02_exp.sol](../../src/test/2024-01/ChannelsFinance02_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133111571195019312
 
 ---
 

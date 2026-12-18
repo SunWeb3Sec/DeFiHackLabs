@@ -75,6 +75,23 @@ https://x.com/hklst4r/status/1985872151077953827
 
 ---
 
+### 20251102 BTS - Public swapTokensForUSDT with minimum out 0 on a dividend contract
+
+### Lost: ~1.86K USDT
+
+```sh
+forge test --contracts ./src/test/2025-11/BTS_exp.sol -vvv
+```
+
+#### Contract
+[BTS_exp.sol](../../src/test/2025-11/BTS_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133111734470922582
+
+---
+
 ### 20251020 SharwaFinance - Post Insolvency Check
 
 ### Lost: 146,000 USD
