@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-941 incidents included.
+942 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,8 +54,6 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
-
-[20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
 
 [20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
 
@@ -1983,6 +1981,19 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
+### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
+```sh
+forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TheCryptSpace_exp.sol](src/test/2026-12/TheCryptSpace_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556388773458021
+
+---
+
 ### 20261216 FCNY - FCNY collateral oracle manipulation: the vault prices deposited FAIR collateral from the PancakeSwap V3 CAKE/FAIR pool instant slot0 spot (no TWAP, no deviation guard), while FCNY itself is priced on a 30-minute TWAP. A CAKE-funded swap pumps the pool spot so a dust FAIR deposit (0.0000881 FAIR, maxMintable about 0.0000588 FCNY at the honest spot) reports maxMintable of about 316 trillion FCNY. The attacker flash-borrows 2000 CAKE from the CAKE/WBNB V3 pool, pumps the spot down to sqrtPriceX96 8e19, mints 628,740 FCNY through the public mintFCNY path against the inflated valuation, sells the FAIR back so the price reverts, repays the flash loan, then dumps the FCNY across about 8 DEX pools into USDT. No privileged role is used
 
 ### Lost: 16,225.956638 USDT realized in the first tx (628,740 FCNY minted against ~0.0000881 FAIR of collateral)
