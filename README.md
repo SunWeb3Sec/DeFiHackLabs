@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-942 incidents included.
+943 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -56,6 +56,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 ## List of Past DeFi Incidents
 
 [20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
+
+[20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
 
 [20261216 FCNY](#20261216-fcny---fcny-collateral-oracle-manipulation-the-vault-prices-deposited-fair-collateral-from-the-pancakeswap-v3-cakefair-pool-instant-slot0-spot-no-twap-no-deviation-guard-while-fcny-itself-is-priced-on-a-30-minute-twap-a-cake-funded-swap-pumps-the-pool-spot-so-a-dust-fair-deposit-00000881-fair-maxmintable-about-00000588-fcny-at-the-honest-spot-reports-maxmintable-of-about-316-trillion-fcny-the-attacker-flash-borrows-2000-cake-from-the-cakewbnb-v3-pool-pumps-the-spot-down-to-sqrtpricex96-8e19-mints-628740-fcny-through-the-public-mintfcny-path-against-the-inflated-valuation-sells-the-fair-back-so-the-price-reverts-repays-the-flash-loan-then-dumps-the-fcny-across-about-8-dex-pools-into-usdt-no-privileged-role-is-used)
 
@@ -1993,6 +1995,19 @@ forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
 ### Link reference
 
 https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
+### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
+```sh
+forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TheCryptSpace_exp.sol](src/test/2026-12/TheCryptSpace_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556388773458021
 
 ---
 
