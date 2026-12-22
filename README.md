@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-942 incidents included.
+947 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,10 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
+
+[20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
 
 [20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
 
@@ -1081,6 +1085,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20240228 SMOOFSStaking](past/2024/README.md#20240228-smoofsstaking---reentrancy)
 
+[20240226 BabyBurn](past/2024/README.md#20240226-babyburn---burntoholder-pays-bnb-at-the-pairs-spot-quote)
+
 [20240223 Zoomer](past/2024/README.md#20240223-zoomer---business-logic-flaw)
 
 [20240223 CompoundUni](past/2024/README.md#20240223-compounduni---oracle-bad-price)
@@ -1152,6 +1158,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240102 RadiantCapital](past/2024/README.md#20240102-radiantcapital---loss-of-precision)
 
 [20240102 ChannelsFinance02](past/2024/README.md#20240102-channelsfinance02---zero-ctoken-mints-inflate-the-exchange-rate-of-an-lp-collateral-market)
+
+[20240102 UnverifiedContr_0xd85d3c](past/2024/README.md#20240102-unverifiedcontr_0xd85d3c---public-swap-function-trades-the-contracts-wbnb-at-the-pushed-pool-price)
 
 [20240101 OrbitChain](past/2024/README.md#20240101-orbitchain---incorrect-input-validation)
 
@@ -1302,6 +1310,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20230929 DEXRouter](past/2023/README.md#20230929-dexrouter---arbitrary-external-call)
 
 [20230926 XSDWETHpool](past/2023/README.md#20230926-xsdwethpool---reentrancy)
+
+[20230925 WAX](past/2023/README.md#20230925-wax---burnforeth-pays-eth-at-the-pairs-spot-price)
 
 [20230924 KubSplit](past/2023/README.md#20230924-kubsplit---pool-manipulation)
 
@@ -1981,6 +1991,34 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
+
+### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
+
+```sh
+forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SKC_exp.sol](src/test/2026-12/SKC_exp.sol)
+### Link reference
+
+https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
+### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
+```sh
+forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TheCryptSpace_exp.sol](src/test/2026-12/TheCryptSpace_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556388773458021
+
+---
+
 ### 20261216 PositionExchange - Order book refunds a filled buy order left marked as resting across a bitmap word boundary
 ### Lost: 779.79 BUSD (all the BUSD of the USDT/BUSD PairManager; attacker kept 701.59 BUSD + 4.83 USDT)
 ```sh
