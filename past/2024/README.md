@@ -2767,6 +2767,23 @@ https://twitter.com/AnciliaInc/status/1762893563103428783
 
 ---
 
+### 20240226 BabyBurn - burnToHolder pays BNB at the pair's spot quote
+
+### Lost: ~19.8 BNB moved out of the BabyBurn token (~3.09 WBNB to the attacker)
+
+```sh
+forge test --contracts ./src/test/2024-02/BabyBurn_exp.sol -vvv
+```
+
+#### Contract
+[BabyBurn_exp.sol](../../src/test/2024-02/BabyBurn_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133838239534584113
+
+---
+
 ### 20240223 Zoomer - Business Logic Flaw
 
 ### Lost: ~14 ETH
@@ -3429,6 +3446,23 @@ forge test --contracts ./src/test/2024-01/ChannelsFinance02_exp.sol -vvv
 ### Link reference
 
 https://x.com/_sikk718/status/2133111571195019312
+
+---
+
+### 20240102 UnverifiedContr_0xd85d3c - Public swap function trades the contract's WBNB at the pushed pool price
+
+### Lost: ~11.66 WBNB taken from the victim contract (~8.55 WBNB to the attacker)
+
+```sh
+forge test --contracts ./src/test/2024-01/UnverifiedContr_0xd85d3c_exp.sol -vvv
+```
+
+#### Contract
+[UnverifiedContr_0xd85d3c_exp.sol](../../src/test/2024-01/UnverifiedContr_0xd85d3c_exp.sol)
+
+### Link reference
+
+https://x.com/_sikk718/status/2133837955177521627
 
 ---
 
