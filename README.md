@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-942 incidents included.
+943 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
 
 [20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
 
@@ -1981,6 +1983,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
+
+### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
+
+```sh
+forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SKC_exp.sol](src/test/2026-12/SKC_exp.sol)
+### Link reference
+
+https://x.com/exvulsec/status/2133888093392683341
+
+---
+
 ### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
 ### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
 ```sh
