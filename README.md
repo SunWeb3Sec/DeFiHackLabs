@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-946 incidents included.
+947 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -58,6 +58,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
 
 [20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
+
+[20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
 
 [20261216 FCNY](#20261216-fcny---fcny-collateral-oracle-manipulation-the-vault-prices-deposited-fair-collateral-from-the-pancakeswap-v3-cakefair-pool-instant-slot0-spot-no-twap-no-deviation-guard-while-fcny-itself-is-priced-on-a-30-minute-twap-a-cake-funded-swap-pumps-the-pool-spot-so-a-dust-fair-deposit-00000881-fair-maxmintable-about-00000588-fcny-at-the-honest-spot-reports-maxmintable-of-about-316-trillion-fcny-the-attacker-flash-borrows-2000-cake-from-the-cakewbnb-v3-pool-pumps-the-spot-down-to-sqrtpricex96-8e19-mints-628740-fcny-through-the-public-mintfcny-path-against-the-inflated-valuation-sells-the-fair-back-so-the-price-reverts-repays-the-flash-loan-then-dumps-the-fcny-across-about-8-dex-pools-into-usdt-no-privileged-role-is-used)
 
@@ -2014,6 +2016,19 @@ forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version
 ### Link reference
 
 https://x.com/_sikk718/status/2133556388773458021
+
+---
+
+### 20261216 PositionExchange - Order book refunds a filled buy order left marked as resting across a bitmap word boundary
+### Lost: 779.79 BUSD (all the BUSD of the USDT/BUSD PairManager; attacker kept 701.59 BUSD + 4.83 USDT)
+```sh
+forge test --contracts src/test/2026-12/PositionExchange_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[PositionExchange_exp.sol](src/test/2026-12/PositionExchange_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556068785717506
 
 ---
 
