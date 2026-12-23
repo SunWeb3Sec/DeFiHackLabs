@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-947 incidents included.
+948 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261221 SynFutures](#20261221-synfutures---flash-loan-manipulation-of-the-pools-own-internal-amm-price-and-accounting-across-21-unprivileged-trader-accounts)
 
 [20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
 
@@ -1991,6 +1993,29 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261221 SynFutures - Flash-loan manipulation of the pool's own internal AMM price and accounting across 21 unprivileged trader accounts
+### Lost: ~306K USDC drained from the SynFutures V3 pool (attacker net ~301K USDC; ~5K left in the Gate)
+
+```sh
+forge test --contracts src/test/2026-12/SynFutures_exp.sol --evm-version cancun -vv
+```
+#### Contract
+[SynFutures_exp.sol](src/test/2026-12/SynFutures_exp.sol)
+
+Attacker: https://basescan.org/address/0x1cFf623a8828038E7A57Da40F07429705231d52d
+
+Attack Contract: https://basescan.org/address/0x14D5f0ceD0bC40265EdA6e2b5153bB6e34402798
+
+Vulnerable Contract: https://basescan.org/address/0x04d72Fb4803b4E02F14971e5bD092375Eb330749
+
+Attack Tx: https://basescan.org/tx/0x1a29b79b716a692d4fd9758a6f01dc88395ad95059f4ea2d27f643c6f645f894
+
+### Link reference
+
+https://www.cryptopolitan.com/synfutures-exploit-drains-610k-in-usdc-equal-to-28-of-its-tvl/
+
+---
+
 ### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
 
 ### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
