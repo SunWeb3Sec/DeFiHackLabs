@@ -1985,6 +1985,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [ABI to interface](https://gnidan.github.io/abi-to-sol/) | [Get ABI for unverified contracts](https://abi.w1nt3r.xyz/) | [ETH Calldata Decoder](https://apoorvlathey.com/eth-calldata-decoder/) | [ETHCMD - Guess ABI](https://www.ethcmd.com/tools/decode-calldata/) | [Abi tools](https://openchain.xyz/tools/abi)
 
+- [U10 Aegis Solana Shield](https://pachecoluciano964-lab.github.io/u10-solana-shield/) - Free non-custodial <1s Solana & Pump.fun anti-rug risk scanner + live hourly JSON/RSS toxic-pool feed (@u10_shield_bot).
+
 ### Hacks Dashboard
 
 [Slowmist](https://hacked.slowmist.io/) | [Defillama](https://defillama.com/hacks) | [De.Fi](https://de.fi/rekt-database) | [Rekt](https://rekt.news/) | [Cryptosec](https://cryptosec.info/defi-hacks/) | [BlockSec](https://app.blocksec.com/explorer/security-incidents) | [Telem](https://telem.news/security/incidents)
