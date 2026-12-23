@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-942 incidents included.
+948 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,14 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
+
+[20261217 CosmicSignatureGame](#20261217-cosmicsignaturegame---stale-deadline-lets-a-bid-after-an-expired-round-claim-the-main-prize-in-the-same-transaction)
+
+[20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
+
+[20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
 
 [20261216 FCNY](#20261216-fcny---fcny-collateral-oracle-manipulation-the-vault-prices-deposited-fair-collateral-from-the-pancakeswap-v3-cakefair-pool-instant-slot0-spot-no-twap-no-deviation-guard-while-fcny-itself-is-priced-on-a-30-minute-twap-a-cake-funded-swap-pumps-the-pool-spot-so-a-dust-fair-deposit-00000881-fair-maxmintable-about-00000588-fcny-at-the-honest-spot-reports-maxmintable-of-about-316-trillion-fcny-the-attacker-flash-borrows-2000-cake-from-the-cakewbnb-v3-pool-pumps-the-spot-down-to-sqrtpricex96-8e19-mints-628740-fcny-through-the-public-mintfcny-path-against-the-inflated-valuation-sells-the-fair-back-so-the-price-reverts-repays-the-flash-loan-then-dumps-the-fcny-across-about-8-dex-pools-into-usdt-no-privileged-role-is-used)
 
@@ -1079,6 +1087,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20240228 SMOOFSStaking](past/2024/README.md#20240228-smoofsstaking---reentrancy)
 
+[20240226 BabyBurn](past/2024/README.md#20240226-babyburn---burntoholder-pays-bnb-at-the-pairs-spot-quote)
+
 [20240223 Zoomer](past/2024/README.md#20240223-zoomer---business-logic-flaw)
 
 [20240223 CompoundUni](past/2024/README.md#20240223-compounduni---oracle-bad-price)
@@ -1150,6 +1160,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20240102 RadiantCapital](past/2024/README.md#20240102-radiantcapital---loss-of-precision)
 
 [20240102 ChannelsFinance02](past/2024/README.md#20240102-channelsfinance02---zero-ctoken-mints-inflate-the-exchange-rate-of-an-lp-collateral-market)
+
+[20240102 UnverifiedContr_0xd85d3c](past/2024/README.md#20240102-unverifiedcontr_0xd85d3c---public-swap-function-trades-the-contracts-wbnb-at-the-pushed-pool-price)
 
 [20240101 OrbitChain](past/2024/README.md#20240101-orbitchain---incorrect-input-validation)
 
@@ -1300,6 +1312,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20230929 DEXRouter](past/2023/README.md#20230929-dexrouter---arbitrary-external-call)
 
 [20230926 XSDWETHpool](past/2023/README.md#20230926-xsdwethpool---reentrancy)
+
+[20230925 WAX](past/2023/README.md#20230925-wax---burnforeth-pays-eth-at-the-pairs-spot-price)
 
 [20230924 KubSplit](past/2023/README.md#20230924-kubsplit---pool-manipulation)
 
@@ -1979,6 +1993,72 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
+
+### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
+
+```sh
+forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SKC_exp.sol](src/test/2026-12/SKC_exp.sol)
+### Link reference
+
+https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261217 CosmicSignatureGame - Stale deadline lets a bid after an expired round claim the main prize in the same transaction
+### Lost: ~12.39 ETH (~46K USD)
+
+A bid placed after a round's deadline has already passed only adds one time increment to the stored deadline instead of rebasing to the current block timestamp. When the deadline is already in the past by more than one increment, the single bid leaves it in the past, so the attacker becomes the last bidder and claims the main prize in the same transaction.
+
+```sh
+forge test --contracts src/test/2026-12/CosmicSignatureGame_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[CosmicSignatureGame_exp.sol](src/test/2026-12/CosmicSignatureGame_exp.sol)
+
+Attacker: https://arbiscan.io/address/0x194ed91aF11A0884bcd0ae8B66bF75572726f7FC
+
+Attack Contract: https://arbiscan.io/address/0xe89bFcdE839b8DB3dA7A9a637cc78f3a0ad93C59
+
+Vulnerable Contract: https://arbiscan.io/address/0x6a714Ae7B5b6eA520F6BCA23d2E609C4Fd5863F2
+
+Attack Tx: https://arbiscan.io/tx/0x4316456f1cd6a3ec9cc52c7360f9d7641ef55f15debaf07774498da975529f28
+
+### Link reference
+
+https://x.com/SlowMist_Team/status/2133411401456853314
+
+---
+
+### 20261216 TheCryptSpace - Dividend payout swaps with no minimum output and can be triggered by anyone
+### Lost: ~1.5 BNB (60 holders' 1.6706 BNB of dividends bought 34,229 ALU instead of 347,815; attacker kept 0.8897 WBNB)
+```sh
+forge test --contracts src/test/2026-12/TheCryptSpace_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TheCryptSpace_exp.sol](src/test/2026-12/TheCryptSpace_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556388773458021
+
+---
+
+### 20261216 PositionExchange - Order book refunds a filled buy order left marked as resting across a bitmap word boundary
+### Lost: 779.79 BUSD (all the BUSD of the USDT/BUSD PairManager; attacker kept 701.59 BUSD + 4.83 USDT)
+```sh
+forge test --contracts src/test/2026-12/PositionExchange_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[PositionExchange_exp.sol](src/test/2026-12/PositionExchange_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2133556068785717506
+
+---
+
 ### 20261216 FCNY - FCNY collateral oracle manipulation: the vault prices deposited FAIR collateral from the PancakeSwap V3 CAKE/FAIR pool instant slot0 spot (no TWAP, no deviation guard), while FCNY itself is priced on a 30-minute TWAP. A CAKE-funded swap pumps the pool spot so a dust FAIR deposit (0.0000881 FAIR, maxMintable about 0.0000588 FCNY at the honest spot) reports maxMintable of about 316 trillion FCNY. The attacker flash-borrows 2000 CAKE from the CAKE/WBNB V3 pool, pumps the spot down to sqrtPriceX96 8e19, mints 628,740 FCNY through the public mintFCNY path against the inflated valuation, sells the FAIR back so the price reverts, repays the flash loan, then dumps the FCNY across about 8 DEX pools into USDT. No privileged role is used
 
 ### Lost: 16,225.956638 USDT realized in the first tx (628,740 FCNY minted against ~0.0000881 FAIR of collateral)
