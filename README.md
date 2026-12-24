@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-949 incidents included.
+954 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -55,9 +55,19 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ## List of Past DeFi Incidents
 
+[20261223 CHANGE](#20261223-change---swap-helper-trusts-a-caller-supplied-router-and-pays-invite-rewards-on-a-fake-buy)
+
 [20261221 SynFutures](#20261221-synfutures---flash-loan-manipulation-of-the-pools-own-internal-amm-price-and-accounting-across-21-unprivileged-trader-accounts)
 
+[20261221 Flashstake](#20261221-flashstake---liquidity-withdrawal-paid-from-the-real-balance-zeroes-the-stored-reserve-so-any-stake-drains-the-pool)
+
+[20261221 LIBERO](#20261221-libero---referral-bonus-paid-on-self-funded-dividends-claimed-in-the-same-transaction)
+
+[20261219 NestedFinance](#20261219-nestedfinance---tokens-sent-directly-to-the-feesplitter-inflate-the-payout-of-newly-issued-shares)
+
 [20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
+
+[20261217 MemeNation](#20261217-memenation---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-a-zero-transfer)
 
 [20261217 CosmicSignatureGame](#20261217-cosmicsignaturegame---stale-deadline-lets-a-bid-after-an-expired-round-claim-the-main-prize-in-the-same-transaction)
 
@@ -1995,6 +2005,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261223 CHANGE - Swap helper trusts a caller supplied router and pays invite rewards on a fake buy
+
+### Lost: 2,011,912.57 CHANG'E from the invite reward pool, sold for 5,893.37 USDT of the CHANG'E/USDT pair (attacker kept 5,858.51 USDT)
+
+```sh
+forge test --contracts ./src/test/2026-12/CHANGE_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[CHANGE_exp.sol](src/test/2026-12/CHANGE_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136152986527412726
+
+---
+
 ### 20261221 SynFutures - Flash-loan manipulation of the pool's own internal AMM price and accounting across 21 unprivileged trader accounts
 ### Lost: ~306K USDC drained from the SynFutures V3 pool (attacker net ~301K USDC; ~5K left in the Gate)
 
@@ -2018,6 +2043,51 @@ https://www.cryptopolitan.com/synfutures-exploit-drains-610k-in-usdc-equal-to-28
 
 ---
 
+### 20261221 Flashstake - Liquidity withdrawal paid from the real balance zeroes the stored reserve so any stake drains the pool
+
+### Lost: 1.362 WETH + 76.46 DAI + 305,331.55 AMP + 47,506.37 XIO (all the paired tokens of four pools) and 171,555.56 FLASH, ~2.35K USD
+
+```sh
+forge test --contracts ./src/test/2026-12/Flashstake_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[Flashstake_exp.sol](src/test/2026-12/Flashstake_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136152398267871354
+
+---
+
+### 20261221 LIBERO - Referral bonus paid on self funded dividends claimed in the same transaction
+
+### Lost: 73.53M LIBERO from the referral bonus payer in this tx (attacker kept 1.2987 BNB); 567.34M LIBERO and 5.386 BNB over eight txs
+
+```sh
+forge test --contracts ./src/test/2026-12/LIBERO_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[LIBERO_exp.sol](src/test/2026-12/LIBERO_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136153808321536208
+
+---
+
+### 20261219 NestedFinance - Tokens sent directly to the FeeSplitter inflate the payout of newly issued shares
+
+### Lost: 11,871.45 USDC.e in this tx (FeeSplitter 11,917.26 -> 45.82; attacker kept 11,291.83 USDC.e); 13 txs on Polygon, BSC and Ethereum, ~20K USD in total
+
+```sh
+forge test --contracts ./src/test/2026-12/NestedFinance_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[NestedFinance_exp.sol](src/test/2026-12/NestedFinance_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136151801942712476
+
+---
+
 ### 20261218 SKC - Pair SKC removed by earlier sale volume, then the pair WBNB bought out
 
 ### Lost: ~110.97 WBNB (~48.1K USD) from the SKC/WBNB pair (attacker netted 38.4977 WBNB)
@@ -2030,6 +2100,21 @@ forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
 ### Link reference
 
 https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261217 MemeNation - Dividend payout swaps with no minimum output and can be triggered by a zero transfer
+
+### Lost: 0.5907 BNB of holders' dividends in this tx (attacker kept 0.3455 WBNB); 2.919 BNB over three txs the same day
+
+```sh
+forge test --contracts ./src/test/2026-12/MemeNation_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[MemeNation_exp.sol](src/test/2026-12/MemeNation_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136154297394143654
 
 ---
 
