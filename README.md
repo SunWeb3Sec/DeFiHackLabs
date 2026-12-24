@@ -59,6 +59,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20261218 SKC](#20261218-skc---pair-skc-removed-by-earlier-sale-volume-then-the-pair-wbnb-bought-out)
 
+[20261217 CosmicSignatureGame](#20261217-cosmicsignaturegame---stale-deadline-lets-a-bid-after-an-expired-round-claim-the-main-prize-in-the-same-transaction)
+
 [20261216 TheCryptSpace](#20261216-thecryptspace---dividend-payout-swaps-with-no-minimum-output-and-can-be-triggered-by-anyone)
 
 [20261216 PositionExchange](#20261216-positionexchange---order-book-refunds-a-filled-buy-order-left-marked-as-resting-across-a-bitmap-word-boundary)
@@ -2028,6 +2030,31 @@ forge test --contracts ./src/test/2026-12/SKC_exp.sol -vvv --evm-version cancun
 ### Link reference
 
 https://x.com/exvulsec/status/2133888093392683341
+
+---
+
+### 20261217 CosmicSignatureGame - Stale deadline lets a bid after an expired round claim the main prize in the same transaction
+### Lost: ~12.39 ETH (~46K USD)
+
+A bid placed after a round's deadline has already passed only adds one time increment to the stored deadline instead of rebasing to the current block timestamp. When the deadline is already in the past by more than one increment, the single bid leaves it in the past, so the attacker becomes the last bidder and claims the main prize in the same transaction.
+
+```sh
+forge test --contracts src/test/2026-12/CosmicSignatureGame_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[CosmicSignatureGame_exp.sol](src/test/2026-12/CosmicSignatureGame_exp.sol)
+
+Attacker: https://arbiscan.io/address/0x194ed91aF11A0884bcd0ae8B66bF75572726f7FC
+
+Attack Contract: https://arbiscan.io/address/0xe89bFcdE839b8DB3dA7A9a637cc78f3a0ad93C59
+
+Vulnerable Contract: https://arbiscan.io/address/0x6a714Ae7B5b6eA520F6BCA23d2E609C4Fd5863F2
+
+Attack Tx: https://arbiscan.io/tx/0x4316456f1cd6a3ec9cc52c7360f9d7641ef55f15debaf07774498da975529f28
+
+### Link reference
+
+https://x.com/SlowMist_Team/status/2133411401456853314
 
 ---
 
