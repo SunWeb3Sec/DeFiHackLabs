@@ -1,4 +1,4 @@
-// This contract is not verified
+// The author's source is not public. The source linked below was written back from the bytecode.
 import "forge-std/Test.sol";
 import "./../interface.sol";
 
@@ -6,6 +6,9 @@ import "./../interface.sol";
 // TX : https://etherscan.io/tx/0x1194e1d6085885ce054a7ff8cd3cd0c3fa308ec87e4ccde8dd0549842fef4f1b
 // Attacker : https://etherscan.io/address/0xabee16e74dd268105f166c27a847edc2b8e7cc4e
 // Attack Contract : https://etherscan.io/address/0x27b27842771df79af6a69795f6fca0948c8333c0
+// Vulnerable Contract : https://etherscan.io/address/0x452e253eeb3bb16e40337d647c01b6c910aa84b3
+// Vulnerable Contract Code : https://gist.github.com/nobosslab/0108ca929842a5714c692c794358abfd
+// Root cause : uniswapV3SwapCallback() does not check that msg.sender is a pool. onFlashLoan() in the same contract does check its caller.
 // GUY : https://x.com/SlowMist_Team/status/1808334870650970514
 
 interface IVictime {
