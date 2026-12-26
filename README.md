@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-956 incidents included.
+957 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -58,6 +58,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 [20261225 DadUSDC](#20261225-dadusdc---six-digit-share-price-rounded-down-when-burning-lets-a-huge-stake-redeem-more-than-it-paid)
 
 [20261225 DAGrow](#20261225-dagrow---retired-user-registry-hands-out-ids-that-own-other-users-rewards-in-the-live-ledger)
+
+[20261224 LYNFI](#20261224-lynfi---public-masterchef-migrate-into-attacker-seeded-pairs)
 
 [20261223 CHANGE](#20261223-change---swap-helper-trusts-a-caller-supplied-router-and-pays-invite-rewards-on-a-fake-buy)
 
@@ -2036,6 +2038,19 @@ forge test --contracts ./src/test/2026-12/DAGrow_exp.sol -vvv --evm-version canc
 ### Link reference
 
 https://x.com/yfarmxtracer/status/2136602663064048080
+
+---
+
+### 20261224 LYNFI - Public MasterChef migrate into attacker-seeded pairs
+### Lost: 0.5309 ETH + 550.04 USDT + 0.1844 UNI
+```sh
+forge test --contracts ./src/test/2026-12/LYNFI_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[LYNFI_exp.sol](src/test/2026-12/LYNFI_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136286414719557985
 
 ---
 
