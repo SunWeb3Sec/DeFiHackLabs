@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-954 incidents included.
+955 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261225 DAGrow](#20261225-dagrow---retired-user-registry-hands-out-ids-that-own-other-users-rewards-in-the-live-ledger)
 
 [20261223 CHANGE](#20261223-change---swap-helper-trusts-a-caller-supplied-router-and-pays-invite-rewards-on-a-fake-buy)
 
@@ -2005,6 +2007,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261225 DAGrow - Retired user registry hands out ids that own other users rewards in the live ledger
+
+### Lost: 101,260.79 DAGR of 76 users' rewards over 48 transactions, of which 5,434.99 USDT was cashed out (this transaction: 1,454.11 USDT)
+
+```sh
+forge test --contracts ./src/test/2026-12/DAGrow_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[DAGrow_exp.sol](src/test/2026-12/DAGrow_exp.sol)
+### Link reference
+
+https://x.com/yfarmxtracer/status/2136602663064048080
+
+---
+
 ### 20261223 CHANGE - Swap helper trusts a caller supplied router and pays invite rewards on a fake buy
 
 ### Lost: 2,011,912.57 CHANG'E from the invite reward pool, sold for 5,893.37 USDT of the CHANG'E/USDT pair (attacker kept 5,858.51 USDT)
