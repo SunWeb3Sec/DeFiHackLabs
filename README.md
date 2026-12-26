@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-955 incidents included.
+956 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261225 DadUSDC](#20261225-dadusdc---six-digit-share-price-rounded-down-when-burning-lets-a-huge-stake-redeem-more-than-it-paid)
 
 [20261225 DAGrow](#20261225-dagrow---retired-user-registry-hands-out-ids-that-own-other-users-rewards-in-the-live-ledger)
 
@@ -2007,6 +2009,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261225 DadUSDC - Six digit share price rounded down when burning lets a huge stake redeem more than it paid
+
+### Lost: 4,393.20 USDC
+
+```sh
+forge test --contracts ./src/test/2026-12/DadUSDC_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[DadUSDC_exp.sol](src/test/2026-12/DadUSDC_exp.sol)
+### Link reference
+
+https://x.com/_sikk718/status/2136655939747168350
+
+---
+
 ### 20261225 DAGrow - Retired user registry hands out ids that own other users rewards in the live ledger
 
 ### Lost: 101,260.79 DAGR of 76 users' rewards over 48 transactions, of which 5,434.99 USDT was cashed out (this transaction: 1,454.11 USDT)
