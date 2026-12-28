@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-957 incidents included.
+958 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261228 Swerve](#20261228-swerve---stableswap-get_d-invariant-manipulation-draining-the-abandoned-swusd-pool-via-a-one-wei-balance-press)
 
 [20261225 DadUSDC](#20261225-dadusdc---six-digit-share-price-rounded-down-when-burning-lets-a-huge-stake-redeem-more-than-it-paid)
 
@@ -2011,6 +2013,25 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261228 Swerve - StableSwap get_D invariant manipulation draining the abandoned swUSD pool via a one-wei balance press
+### Lost: ~60,314 stablecoin units drained from the Swerve swUSD pool (attacker net ~37.75 ETH)
+
+```sh
+forge test --contracts src/test/2026-12/Swerve_exp.sol -vv
+```
+#### Contract
+[Swerve_exp.sol](src/test/2026-12/Swerve_exp.sol)
+
+Attacker: https://etherscan.io/address/0xb929c7215c0ec8ebad5fbf73b1da63bccfff1896
+
+Attack Contract: https://etherscan.io/address/0x206e3Aa2BB8B340401FF3Dd9d030b3727225CA37
+
+Vulnerable Contract: https://etherscan.io/address/0x329239599afb305da0a2ec69c58f8a6697f9f88d
+
+Attack Tx: https://etherscan.io/tx/0xe5f97a904ff73b805630692cf409c3f0f1029840479f2f866761c067fe1d6fb5
+
+---
+
 ### 20261225 DadUSDC - Six digit share price rounded down when burning lets a huge stake redeem more than it paid
 
 ### Lost: 4,393.20 USDC
