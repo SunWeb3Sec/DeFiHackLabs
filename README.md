@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-958 incidents included.
+959 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261228 SenseFinance](#20261228-sensefinance---curve-read-only-reentrancy-stores-a-low-steth-price-that-the-wsteth-adapter-scale-reads)
 
 [20261228 Swerve](#20261228-swerve---stableswap-get_d-invariant-manipulation-draining-the-abandoned-swusd-pool-via-a-one-wei-balance-press)
 
@@ -2013,6 +2015,23 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261228 SenseFinance - Curve read-only reentrancy stores a low stETH price that the wstETH adapter scale reads
+
+### Lost: 0.6892 wstETH (about 1.3K USD)
+
+```sh
+forge test --contracts ./src/test/2026-12/SenseFinance_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SenseFinance_exp.sol](src/test/2026-12/SenseFinance_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x42209bb2e5ca0622f9540623331e500aff7886ebe67b0c467cc784eca0c7edb6
+
+https://medium.com/sensefinance/post-mortem-stale-steth-price-feed-in-a7-c70d648bef89
+
+---
+
 ### 20261228 Swerve - StableSwap get_D invariant manipulation draining the abandoned swUSD pool via a one-wei balance press
 ### Lost: ~60,314 stablecoin units drained from the Swerve swUSD pool (attacker net ~37.75 ETH)
 
