@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-959 incidents included.
+960 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261230 BillBroker](#20261230-billbroker---the-swap-fee-is-averaged-over-the-asset-ratio-instead-of-the-amount-sold-so-one-large-spot-sale-is-overpaid)
 
 [20261228 SenseFinance](#20261228-sensefinance---curve-read-only-reentrancy-stores-a-low-steth-price-that-the-wsteth-adapter-scale-reads)
 
@@ -2015,6 +2017,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261230 BillBroker - the swap fee is averaged over the asset ratio instead of the amount sold, so one large SPOT sale is overpaid
+
+### Lost: ~19.4K USD (12,537.62 USDC and 109,781.73 SPOT over the first attack and its repeats by other senders; ~1.07K USD in the reproduced transaction)
+
+```sh
+forge test --contracts ./src/test/2026-12/BillBroker_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[BillBroker_exp.sol](src/test/2026-12/BillBroker_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x13358cd683fb0cbd5ce211474f91106f55439095d7395c4bf92bb3fc9e168875
+
+---
+
 ### 20261228 SenseFinance - Curve read-only reentrancy stores a low stETH price that the wstETH adapter scale reads
 
 ### Lost: 0.6892 wstETH (about 1.3K USD)
