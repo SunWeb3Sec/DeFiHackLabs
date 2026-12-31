@@ -7,7 +7,7 @@ import "./../interface.sol";
 // Attacker : https://etherscan.io/address/0xabee16e74dd268105f166c27a847edc2b8e7cc4e
 // Attack Contract : https://etherscan.io/address/0x27b27842771df79af6a69795f6fca0948c8333c0
 // Vulnerable Contract : https://etherscan.io/address/0x452e253eeb3bb16e40337d647c01b6c910aa84b3
-// Vulnerable Contract Code : https://gist.github.com/nobosslab/0108ca929842a5714c692c794358abfd
+// Vulnerable Contract Code : https://gist.github.com/nobosslab/0108ca929842a5714c692c794358abfd/0b820060b42e75b6658274853882a6791c9ca9aa
 // Root cause : uniswapV3SwapCallback() does not check that msg.sender is a pool. onFlashLoan() in the same contract does check its caller.
 // GUY : https://x.com/SlowMist_Team/status/1808334870650970514
 
