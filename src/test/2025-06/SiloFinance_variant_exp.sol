@@ -95,9 +95,6 @@ contract ContractTest is BaseTestWithBalanceLog {
         vm.prank(ATTACKER);
         uint256 debtShares = attack.execute();
 
-        // NOTE: borrowShares() is shares-denominated and returns assets, so the WETH received may differ
-        // from BORROW_AMOUNT by share<->asset rounding. Confirm the exact figure after the first fork run
-        // and tighten this assertion to the observed value if needed.
         assertEq(IERC20(WETH_TOKEN).balanceOf(ATTACKER) - attackerWethBefore, BORROW_AMOUNT);
         assertEq(debtShares, HISTORICAL_DEBT_SHARES);
     }
