@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-964 incidents included.
+967 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,12 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261231 ImfLiquidityManager](#20261231-imfliquiditymanager---sync-re-mints-the-vault-pepe-as-sell-side-liquidity-at-the-pools-current-tick-which-the-attacker-had-pushed-down)
+
+[20261231 TectonicPool](#20261231-tectonicpool---swaps-are-priced-from-each-assets-cash-to-liability-ratio-whose-scale-a-deposit-and-a-withdrawal-change-in-the-same-transaction)
+
+[20261231 KfbetVault](#20261231-kfbetvault---lpvalue-reads-the-token-balances-of-the-uniswap-pair-so-tokens-sent-to-the-pair-inflate-the-share-price)
 
 [20261230 BillBroker](#20261230-billbroker---the-swap-fee-is-averaged-over-the-asset-ratio-instead-of-the-amount-sold-so-one-large-spot-sale-is-overpaid)
 
@@ -2025,6 +2031,51 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261231 ImfLiquidityManager - sync re-mints the vault PEPE as sell-side liquidity at the pool's current tick, which the attacker had pushed down
+
+### Lost: ~199 USD over 3 transactions in one block (393.0M PEPE left the vault for 1,293 USDS, worth 1,492 at the price before)
+
+```sh
+forge test --contracts ./src/test/2026-12/ImfLiquidityManager_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[ImfLiquidityManager_exp.sol](src/test/2026-12/ImfLiquidityManager_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0xf069ebae41d6e20649483498adb1592789a9e552b2e959a1e4d3eedae6c047f0
+
+---
+
+### 20261231 TectonicPool - swaps are priced from each asset's cash to liability ratio, whose scale a deposit and a withdrawal change in the same transaction
+
+### Lost: ~49.6K USD (the whole pool, emptied within 41 minutes by several senders; ~4.9K USD in the reproduced transaction)
+
+```sh
+forge test --contracts ./src/test/2026-12/TectonicPool_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TectonicPool_exp.sol](src/test/2026-12/TectonicPool_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x5581b5a78a9ecfbc95d4572d1e34cd3cac4cc4a6de2e90248463b29d1849c63f
+
+---
+
+### 20261231 KfbetVault - lpValue reads the token balances of the Uniswap pair, so tokens sent to the pair inflate the share price
+
+### Lost: ~125 USD
+
+```sh
+forge test --contracts ./src/test/2026-12/KfbetVault_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[KfbetVault_exp.sol](src/test/2026-12/KfbetVault_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x5ad273e6ec44a145e2197fdf04cffa9695db0e9f9816be76beed688ccdb9e128
+
+---
+
 ### 20261230 BillBroker - the swap fee is averaged over the asset ratio instead of the amount sold, so one large SPOT sale is overpaid
 
 ### Lost: ~19.4K USD (12,537.62 USDC and 109,781.73 SPOT over the first attack and its repeats by other senders; ~1.07K USD in the reproduced transaction)
