@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-963 incidents included.
+964 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261230 BillBroker](#20261230-billbroker---the-swap-fee-is-averaged-over-the-asset-ratio-instead-of-the-amount-sold-so-one-large-spot-sale-is-overpaid)
 
 [20261229 RUIFinance](#20261229-ruifinance---the-rui-claim-amount-is-computed-from-pancakeswap-spot-reserves-and-can-be-inflated-with-flash-loaned-wbnb)
 
@@ -2023,6 +2025,21 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261230 BillBroker - the swap fee is averaged over the asset ratio instead of the amount sold, so one large SPOT sale is overpaid
+
+### Lost: ~19.4K USD (12,537.62 USDC and 109,781.73 SPOT over the first attack and its repeats by other senders; ~1.07K USD in the reproduced transaction)
+
+```sh
+forge test --contracts ./src/test/2026-12/BillBroker_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[BillBroker_exp.sol](src/test/2026-12/BillBroker_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x13358cd683fb0cbd5ce211474f91106f55439095d7395c4bf92bb3fc9e168875
+
+---
+
 ### 20261229 RUIFinance - the RUI claim amount is computed from PancakeSwap spot reserves and can be inflated with flash-loaned WBNB
 
 ### Lost: ~152K USD (331.4 WBNB out of the RUI/WBNB pair)
