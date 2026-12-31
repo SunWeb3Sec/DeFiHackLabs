@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-960 incidents included.
+964 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -56,6 +56,14 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 ## List of Past DeFi Incidents
 
 [20261230 BillBroker](#20261230-billbroker---the-swap-fee-is-averaged-over-the-asset-ratio-instead-of-the-amount-sold-so-one-large-spot-sale-is-overpaid)
+
+[20261229 RUIFinance](#20261229-ruifinance---the-rui-claim-amount-is-computed-from-pancakeswap-spot-reserves-and-can-be-inflated-with-flash-loaned-wbnb)
+
+[20261229 QubitLiquidation](#20261229-qubitliquidation---pancakecall-does-not-check-who-started-the-flash-swap-so-anyone-can-make-qliquidation-repay-its-idle-balances)
+
+[20261229 SpfToken](#20261229-spftoken---self-referral-from-a-constructor-and-a-router-branch-that-mints-the-fee-on-top-of-the-full-transfer)
+
+[20261229 XUSDFarm](#20261229-xusdfarm---the-bnb-refunded-by-the-router-is-booked-as-a-dividend-and-also-sent-back-to-the-depositor)
 
 [20261228 SenseFinance](#20261228-sensefinance---curve-read-only-reentrancy-stores-a-low-steth-price-that-the-wsteth-adapter-scale-reads)
 
@@ -2029,6 +2037,68 @@ forge test --contracts ./src/test/2026-12/BillBroker_exp.sol -vvv --evm-version 
 ### Link reference
 
 https://etherscan.io/tx/0x13358cd683fb0cbd5ce211474f91106f55439095d7395c4bf92bb3fc9e168875
+
+---
+
+### 20261229 RUIFinance - the RUI claim amount is computed from PancakeSwap spot reserves and can be inflated with flash-loaned WBNB
+
+### Lost: ~152K USD (331.4 WBNB out of the RUI/WBNB pair)
+
+```sh
+forge test --contracts ./src/test/2026-12/RUIFinance_exp.sol -vvv --evm-version prague
+```
+#### Contract
+[RUIFinance_exp.sol](src/test/2026-12/RUIFinance_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0xe7c2f8b7ea5a4f85183d709c046cf35c0e2b4380878d6bda3adc637ff4a764ed
+
+https://bscscan.com/tx/0x9da859413451f249a44fdea2d9e005d7c843dcfb2a0359792215b2e3e18272ca
+
+---
+
+### 20261229 QubitLiquidation - pancakeCall does not check who started the flash swap, so anyone can make QLiquidation repay its idle balances
+
+### Lost: ~2.6K USD
+
+```sh
+forge test --contracts ./src/test/2026-12/QubitLiquidation_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[QubitLiquidation_exp.sol](src/test/2026-12/QubitLiquidation_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0xd3abe4c68ff3ba1bae2a068480057b02b7b85084b0f7a9a9312d142e37a68b33
+
+---
+
+### 20261229 SpfToken - self-referral from a constructor and a router branch that mints the fee on top of the full transfer
+
+### Lost: ~2.3K USD (4.97 WBNB from the spf/WBNB pair)
+
+```sh
+forge test --contracts ./src/test/2026-12/SpfToken_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[SpfToken_exp.sol](src/test/2026-12/SpfToken_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0x8b6c0f2ca21cb7397c754f97c59ac5c5e5cfdc5ec759e7adfe6894899d6ae4e1
+
+---
+
+### 20261229 XUSDFarm - the BNB refunded by the router is booked as a dividend and also sent back to the depositor
+
+### Lost: ~1.05K USD (2.30 BNB)
+
+```sh
+forge test --contracts ./src/test/2026-12/XUSDFarm_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[XUSDFarm_exp.sol](src/test/2026-12/XUSDFarm_exp.sol)
+### Link reference
+
+https://bscscan.com/tx/0xcb7b8c536024a59d98a9759ccb9ec86e7625cc34945ed2bef26cd6929ab2d896
 
 ---
 
