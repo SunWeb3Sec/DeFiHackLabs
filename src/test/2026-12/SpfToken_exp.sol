@@ -6,7 +6,7 @@ import "forge-std/Test.sol";
 // @KeyInfo - Total Lost : ~2269.7 USD (spf/WBNB pair drained ~4.97028 WBNB; attacker profit ~2267.9 USD / 4.96638 WBNB)
 // Attacker : https://bscscan.com/address/0x45926ea0d6dff852bd81971f05c79ff35e532222
 // Attack Contract : https://bscscan.com/address/0x80f08dfca56c62c1b1728460d8841ba01a66db2b
-// Vulnerable Contract : https://bscscan.com/address/0x17669915be458948ca1ddedee966ce0fd846e96 (spf token)
+// Vulnerable Contract : https://bscscan.com/address/0x176699157be458948ca1ddedee966ce0fd846e96 (spf token)
 // Victim : https://bscscan.com/address/0x1e4476ea6d4ef35c68f2c977070f6141f5824b68 (spf/WBNB pair)
 // Attack Tx : https://bscscan.com/tx/0x8b6c0f2ca21cb7397c754f97c59ac5c5e5cfdc5ec759e7adfe6894899d6ae4e1 (block 142232049, index 42)
 

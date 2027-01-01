@@ -3,7 +3,7 @@
 **Reproduce DeFi hack incidents using Foundry.**
 
 
-964 incidents included.
+967 incidents included.
 
 Let's make Web3 secure! Join [Discord](https://discord.gg/Fjyngakf3h)
 
@@ -54,6 +54,12 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 - [Giveth](https://giveth.io/donate/defihacklabs)
 
 ## List of Past DeFi Incidents
+
+[20261231 Demax](#20261231-demax---router-fixes-swap-outputs-before-pulling-a-token-whose-transferfrom-re-enters-and-the-pair-has-no-k-check)
+
+[20261231 DigitalReserve](#20261231-digitalreserve---vault-shares-are-priced-at-the-value-of-selling-the-whole-vault-while-a-withdrawal-sells-only-a-slice-at-a-better-price)
+
+[20261231 TLALaunchPool](#20261231-tlalaunchpool---deposit-spends-the-pools-own-weth-on-tla-with-a-minimum-output-of-0-at-a-price-the-attacker-raised)
 
 [20261230 BillBroker](#20261230-billbroker---the-swap-fee-is-averaged-over-the-asset-ratio-instead-of-the-amount-sold-so-one-large-spot-sale-is-overpaid)
 
@@ -2025,6 +2031,51 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 ---
 ### List of DeFi Hacks & POCs
+### 20261231 Demax - router fixes swap outputs before pulling a token whose transferFrom re-enters, and the pair has no k check
+
+### Lost: ~113 USD (0.035359 WETH and 54.96 USDT)
+
+```sh
+forge test --contracts ./src/test/2026-12/Demax_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[Demax_exp.sol](src/test/2026-12/Demax_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0xeea6942870347f39259473daf3e1bc63742fb619f44e6fe1014ecbabbdf4afeb
+
+---
+
+### 20261231 DigitalReserve - vault shares are priced at the value of selling the whole vault while a withdrawal sells only a slice at a better price
+
+### Lost: ~690 USD over 8 transactions (~175 USD in the reproduced transaction)
+
+```sh
+forge test --contracts ./src/test/2026-12/DigitalReserve_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[DigitalReserve_exp.sol](src/test/2026-12/DigitalReserve_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x60c19321e03fce625f40e839394fafba43e7000bff9e7dfc78fb8c27cf05e03d
+
+---
+
+### 20261231 TLALaunchPool - deposit spends the pool's own WETH on TLA with a minimum output of 0 at a price the attacker raised
+
+### Lost: ~1.56K USD (the pool paid 0.9824 WETH for TLA that could be sold for 0.0288 WETH)
+
+```sh
+forge test --contracts ./src/test/2026-12/TLALaunchPool_exp.sol -vvv --evm-version cancun
+```
+#### Contract
+[TLALaunchPool_exp.sol](src/test/2026-12/TLALaunchPool_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0xe373f44c4d975e7aaec7b97e4281c9029276b61fdc37e09f3ca6a44f8952754d
+
+---
+
 ### 20261230 BillBroker - the swap fee is averaged over the asset ratio instead of the amount sold, so one large SPOT sale is overpaid
 
 ### Lost: ~19.4K USD (12,537.62 USDC and 109,781.73 SPOT over the first attack and its repeats by other senders; ~1.07K USD in the reproduced transaction)
