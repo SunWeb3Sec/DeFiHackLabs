@@ -4317,6 +4317,8 @@ forge test --contracts ./src/test/2026-04/SubQuerySettings_exp.sol -vvv --evm-ve
 ```
 #### Contract
 [SubQuerySettings_exp.sol](src/test/2026-04/SubQuerySettings_exp.sol)
+
+[SubQuerySettings_variant_exp.sol](src/test/2026-04/SubQuerySettings_variant_exp.sol) (variant via `setContractAddress`)
 ### Link reference
 
 https://t.me/defimon_alerts/2909

@@ -1061,6 +1061,8 @@ forge test --contracts ./src/test/2025-06/SiloFinance_exp.sol -vvv
 ```
 #### Contract
 [SiloFinance_exp.sol](../../src/test/2025-06/SiloFinance_exp.sol)
+
+[SiloFinance_variant_exp.sol](../../src/test/2025-06/SiloFinance_variant_exp.sol) (variant via `borrowShares`)
 ### Link reference
 
 https://t.me/defimon_alerts/1356
