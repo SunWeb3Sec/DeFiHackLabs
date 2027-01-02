@@ -77,6 +77,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20261229 XUSDFarm](#20261229-xusdfarm---the-bnb-refunded-by-the-router-is-booked-as-a-dividend-and-also-sent-back-to-the-depositor)
 
+[20261226 CurveFPIFRAX](#20261226-curvefpifrax---direct-frax-donation-and-50-tiny-swaps-skew-legacy-cryptopool-so-fpi-minted-from-fpicontroller-sells-at-inflated-price)
+
 [20261228 SenseFinance](#20261228-sensefinance---curve-read-only-reentrancy-stores-a-low-steth-price-that-the-wsteth-adapter-scale-reads)
 
 [20261228 Swerve](#20261228-swerve---stableswap-get_d-invariant-manipulation-draining-the-abandoned-swusd-pool-via-a-one-wei-balance-press)
@@ -2201,6 +2203,21 @@ forge test --contracts ./src/test/2026-12/XUSDFarm_exp.sol -vvv --evm-version ca
 ### Link reference
 
 https://bscscan.com/tx/0xcb7b8c536024a59d98a9759ccb9ec86e7625cc34945ed2bef26cd6929ab2d896
+
+---
+
+### 20261226 CurveFPIFRAX - Direct FRAX donation and 50 tiny swaps skew legacy CryptoPool so FPI minted from FPIController sells at inflated price
+
+### Lost: ~55,879 FRAX (~55.9K USD)
+
+```sh
+forge test --contracts ./src/test/2026-12/CurveFPIFRAX_exp.sol -vvv --evm-version osaka
+```
+#### Contract
+[CurveFPIFRAX_exp.sol](src/test/2026-12/CurveFPIFRAX_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x73f41d910e1a7afb946c3d01382e480f775c27e1fbd7ec0d2c607be82b58561c
 
 ---
 
