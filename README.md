@@ -315,6 +315,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20260701 edel-xstock](#20260701-edel-xstock---price-oracle-manipulation)
 
+[20260609 TokenOfPower](#20260609-tokenofpower---aragon-dao-with-no-timelock-and-uncapped-tokenmanagermint-lets-a-50-holder-mint-10b-top-and-drain-balancer-v1)
+
 [20260629 Vault4626](#20260629-vault4626---business-logic-flaw)
 
 [20260628 AIDC](#20260628-aidc---business-logic-flaw)
@@ -3386,6 +3388,21 @@ forge test --contracts ./src/test/2026-07/edel-xstock_exp.sol -vvv
 ### Link reference
 
 https://x.com/TenArmorAlert/status/2072130807356129726
+
+---
+
+### 20260609 TokenOfPower - Aragon DAO with no timelock and uncapped TokenManager.mint lets a >50% holder mint 10B TOP and drain Balancer V1
+
+### Lost: ~944.24 WETH gross (~281 WETH / ~472K USD net)
+
+```sh
+forge test --contracts ./src/test/2026-06/TokenOfPower_exp.sol -vvv --evm-version osaka
+```
+#### Contract
+[TokenOfPower_exp.sol](src/test/2026-06/TokenOfPower_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x967aa34c69b7775c718545c7f94d92e965eb5fc553c0f27f6f1a9c65c93ac156
 
 ---
 
