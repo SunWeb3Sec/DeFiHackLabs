@@ -77,6 +77,8 @@ If you appreciate our work, please consider donating. Even a small amount helps 
 
 [20261229 XUSDFarm](#20261229-xusdfarm---the-bnb-refunded-by-the-router-is-booked-as-a-dividend-and-also-sent-back-to-the-depositor)
 
+[20261226 BossInfo](#20261226-bossinfo---reentrancy-in-aktionariat-paymenthub-payfromerc20andnotify-lets-one-zchf-payment-clear-50-brokerbot-purchases)
+
 [20261228 SenseFinance](#20261228-sensefinance---curve-read-only-reentrancy-stores-a-low-steth-price-that-the-wsteth-adapter-scale-reads)
 
 [20261228 Swerve](#20261228-swerve---stableswap-get_d-invariant-manipulation-draining-the-abandoned-swusd-pool-via-a-one-wei-balance-press)
@@ -2201,6 +2203,21 @@ forge test --contracts ./src/test/2026-12/XUSDFarm_exp.sol -vvv --evm-version ca
 ### Link reference
 
 https://bscscan.com/tx/0xcb7b8c536024a59d98a9759ccb9ec86e7625cc34945ed2bef26cd6929ab2d896
+
+---
+
+### 20261226 BossInfo - Reentrancy in Aktionariat PaymentHub payFromERC20AndNotify lets one ZCHF payment clear 50 Brokerbot purchases
+
+### Lost: ~23.42 ETH (11,125 BOSS)
+
+```sh
+forge test --contracts ./src/test/2026-12/BossInfo_exp.sol -vvv --evm-version osaka
+```
+#### Contract
+[BossInfo_exp.sol](src/test/2026-12/BossInfo_exp.sol)
+### Link reference
+
+https://etherscan.io/tx/0x064f951c4c13d2d2d96753d9ad15eadabb4850d184b4ff257048651d48de1b3c
 
 ---
 
